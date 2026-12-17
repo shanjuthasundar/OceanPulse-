@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated OceanPulse user profile and engineering focus",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User display name"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Authenticated user email address"
+        },
+        "focusArea": {
+          "type": "string",
+          "enum": ["researcher", "student", "engineer"],
+          "description": "User learning or engineering role"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update"
+        }
+      },
+      "required": ["uid", "displayName", "email", "focusArea", "createdAt", "updatedAt"]
+    },
+    "SavedAcousticRun": {
+      "title": "SavedAcousticRun",
+      "description": "Saved underwater acoustic communication distance classification run",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner UID matching parent userId"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User-supplied label for the saved link classification"
+        },
+        "frequencyKhz": {
+          "type": "number",
+          "description": "Carrier frequency in kHz"
+        },
+        "snrDb": {
+          "type": "number",
+          "description": "Received SNR in dB"
+        },
+        "delaySpreadMs": {
+          "type": "number",
+          "description": "Multipath delay spread in ms"
+        },
+        "dopplerHz": {
+          "type": "number",
+          "description": "Doppler spread in Hz"
+        },
+        "depthM": {
+          "type": "number",
+          "description": "Water depth in meters"
+        },
+        "temperatureC": {
+          "type": "number",
+          "description": "Water temperature in Celsius"
+        },
+        "salinityPsu": {
+          "type": "number",
+          "description": "Salinity in PSU"
+        },
+        "seaState": {
+          "type": "number",
+          "description": "Sea state level (0 to 6)"
+        },
+        "predictedClass": {
+          "type": "string",
+          "enum": ["short", "medium", "long", "ultra_long"],
+          "description": "Predicted distance class"
+        },
+        "estimatedDistanceKm": {
+          "type": "number",
+          "description": "Estimated distance in km"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when run was saved"
+        }
+      },
+      "required": [
+        "ownerId",
+        "label",
+        "frequencyKhz",
+        "snrDb",
+        "delaySpreadMs",
+        "dopplerHz",
+        "depthM",
+        "temperatureC",
+        "salinityPsu",
+        "seaState",
+        "predictedClass",
+        "estimatedDistanceKm",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents restricted to the owning authenticated user"
+    },
+    "/users/{userId}/savedRuns/{runId}": {
+      "schema": { "$ref": "#/entities/SavedAcousticRun" },
+      "description": "Private saved underwater acoustic classification runs owned by userId"
+    }
+  }
+}

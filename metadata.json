@@ -1,0 +1,6 @@
+{
+  "name": "Pelagic Lab — AI Underwater Distance Classifier",
+  "description": "Interactive AI-based underwater acoustic communication distance classification workbench, channel simulator, dataset trainer, and step-by-step engineering guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
